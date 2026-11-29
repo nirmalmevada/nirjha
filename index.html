@@ -459,6 +459,53 @@ body.go #storyBg { opacity: 1; }
   color: #2b0308;
 }
 
+/* Minimalist Glassmorphic Music Pill (Top-Left, Matching #lang) */
+#musicBtn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 13px var(--bf);
+  color: var(--ivory);
+  background: rgba(35, 4, 10, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 180, 85, 0.55);
+  border-radius: 30px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: opacity 0.25s, transform 0.2s, border-color 0.25s;
+}
+#musicBtn:active { transform: scale(0.95); }
+#musicBtn .bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+#musicBtn .bars i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: height 0.25s ease;
+}
+#musicBtn .bars i:nth-child(2) { height: 7px; }
+#musicBtn .bars i:nth-child(3) { height: 5px; }
+#musicBtn.playing .bars i {
+  animation: musicEq 0.85s ease-in-out infinite alternate;
+}
+#musicBtn.playing .bars i:nth-child(2) { animation-delay: 0.24s; }
+#musicBtn.playing .bars i:nth-child(3) { animation-delay: 0.48s; }
+@keyframes musicEq {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+
 #dots {
   position: fixed;
   right: 6px;
@@ -1070,7 +1117,7 @@ h1 b { color: #ff8fb8; font-size: 0.5em; }
 #hbtn {
   position: fixed;
   left: 14px;
-  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
   z-index: 65;
   font: 600 13px var(--bf);
   background: var(--gold);
@@ -1083,7 +1130,10 @@ h1 b { color: #ff8fb8; font-size: 0.5em; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fm, .seal, .sb-path-dash, .st-bob, .st-bob-2, .st-flag, .st-pulse, .st-float, .st-wave, .st-fly, .st-twinkle { animation: none; }
+  .fm, .seal, .sb-path-dash, .st-bob, .st-bob-2, .st-flag, .st-pulse, .st-float, .st-wave, .st-fly, .st-twinkle, #musicBtn.playing .bars i { animation: none; }
+  #musicBtn.playing .bars i { height: 9px; }
+  #musicBtn.playing .bars i:nth-child(2) { height: 12px; }
+  #musicBtn.playing .bars i:nth-child(3) { height: 7px; }
   .pt, .sp, .art-burst { display: none; }
   .door { transition-duration: 0.01s; }
 }
@@ -1091,12 +1141,17 @@ h1 b { color: #ff8fb8; font-size: 0.5em; }
 </head>
 <body>
 
-<!-- Language Switcher & Slide Progress Dots -->
+<!-- Language Switcher, Music Toggle & Slide Progress Dots -->
 <div id="lang" role="group" aria-label="Language">
   <button data-l="0">EN</button>
   <button data-l="1">ગુ</button>
   <button data-l="2">हि</button>
 </div>
+<audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
+<button id="musicBtn" type="button" aria-label="Toggle music" aria-pressed="false">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="musicLbl">Music</span>
+</button>
 <div id="dots"></div>
 <div id="pet" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true"></div>
@@ -1192,7 +1247,7 @@ h1 b { color: #ff8fb8; font-size: 0.5em; }
         <button class="btn" id="hostClose">Close</button>
       </div>
     </div>
-    <p class="host-sub">Copy any version link to share directly, shorten on Bit.ly, or download its QR code for printed cards.</p>
+    <p class="host-sub">Copy any version link to share directly, shorten on TinyURL (e.g. https://tinyurl.com/nirjhakishaadi), or download its QR code for printed cards.</p>
     <div class="host-grid">
       <label>Your GitHub Pages URL
         <input id="hb" placeholder="https://username.github.io/nirjha/">
@@ -1296,7 +1351,10 @@ const U = {
     "જણાવવા બદલ આભાર. આપની ખોટ ચોક્કસ સાલશે!",
     "बताने के लिए धन्यवाद। हमें आपकी कमी ज़रूर खलेगी!"
   ],
-  shadeHint: ["Tap anywhere to close", "બંધ કરવા ક્યાંય પણ ટચ કરો", "बंद करने के लिए कहीं भी छुएँ"]
+  shadeHint: ["Tap anywhere to close", "બંધ કરવા ક્યાંય પણ ટચ કરો", "बंद करने के लिए कहीं भी छुएँ"],
+  musicIdle: ["Music", "સંગીત", "संगीत"],
+  musicOn: ["Playing", "ચાલુ", "चालू"],
+  musicOff: ["Muted", "મ્યૂટ", "म्यूट"]
 };
 
 // Footer text with visually invisible word triggers for secret host unlock (Mevada -> Patel -> love × 5)
@@ -2270,6 +2328,7 @@ function render() {
   $("dots").innerHTML = pgs.map((_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join("");
   pgs.forEach(p => io.observe(p));
   $("wa").href = `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(U.rsvpMsg[L])}`;
+  if (typeof updateMusicUi === "function") updateMusicUi();
   tick();
   requestAnimationFrame(layoutStoryBg);
 }
@@ -2403,7 +2462,276 @@ for (let i = 0; i < 14; i++) {
 }
 $("pet").innerHTML = pt;
 
+/* ===== SEAMLESS LOOPING BACKGROUND MUSIC + PREVIEW AMBIENT FALLBACK ===== */
+const bgm = $("bgm");
+const musicBtn = $("musicBtn");
+const musicLbl = $("musicLbl");
+const MUSIC_TARGET_VOL = 0.55;
+const MUSIC_FADE_IN_MS = 1200;
+
+let musicState = "idle"; // "idle" | "playing" | "muted"
+let userMuted = false;
+let bgmBroken = false;
+let usingFallback = false;
+let volTimer = null;
+let fadeStartTs = 0;
+let lastAudioTime = 0;
+let hasLoopedOnce = false;
+
+// Updates equalizer bars, ARIA state, and localized label across EN / GU / HI
+function updateMusicUi() {
+  if (!musicBtn || !musicLbl) return;
+  const isPlaying = musicState === "playing";
+  musicBtn.classList.toggle("playing", isPlaying);
+  musicBtn.setAttribute("aria-pressed", String(isPlaying));
+  const key = isPlaying ? "musicOn" : (musicState === "muted" ? "musicOff" : "musicIdle");
+  musicLbl.textContent = U[key][L];
+}
+
+// Smooth 1.2s fade-in + subtle loop-edge volume smoothing (dipping final 0.8s, swelling first 0.6s after loop)
+function startVolController() {
+  stopVolController();
+  fadeStartTs = performance.now();
+  lastAudioTime = bgm ? (bgm.currentTime || 0) : 0;
+  if (bgm) bgm.volume = 0;
+
+  volTimer = setInterval(() => {
+    if (!bgm || bgm.paused) return;
+    const now = performance.now();
+    const cur = bgm.currentTime || 0;
+    const dur = bgm.duration;
+
+    // Detect loop wrap-around so edge swell engages cleanly on subsequent repeats
+    if (cur + 1 < lastAudioTime) hasLoopedOnce = true;
+    lastAudioTime = cur;
+
+    // Smooth ease-out 1.2s fade-in from start/unmute
+    const rawIn = Math.min(1, (now - fadeStartTs) / MUSIC_FADE_IN_MS);
+    const fadeInFactor = 1 - Math.pow(1 - rawIn, 2);
+
+    // Subtle loop-edge volume smoothing for trimmed instrumental clips
+    let edgeFactor = 1;
+    if (Number.isFinite(dur) && dur > 2.5) {
+      const rem = dur - cur;
+      if (rem < 0.8) {
+        edgeFactor = Math.max(0.03, rem / 0.8);
+      } else if (hasLoopedOnce && cur < 0.6) {
+        edgeFactor = Math.max(0.03, cur / 0.6);
+      }
+    }
+
+    try {
+      bgm.volume = Math.max(0, Math.min(1, MUSIC_TARGET_VOL * fadeInFactor * edgeFactor));
+    } catch (e) {}
+  }, 40);
+}
+
+function stopVolController() {
+  if (volTimer) {
+    clearInterval(volTimer);
+    volTimer = null;
+  }
+}
+
+// Soft Web Audio API romantic ambient pad & chime loop (active ONLY when music.mp3 is unavailable in preview)
+const FallbackSynth = (() => {
+  let ctx = null, master = null, filter = null, stepTimer = null, running = false, stepIdx = 0;
+  // Warm romantic chord progression (Dmaj7 -> Bm7 -> Gmaj7 -> A6) with gentle bell notes
+  const chords = [
+    { pad: [293.66, 369.99, 440.00, 554.37], chime: [587.33, 739.99] },
+    { pad: [246.94, 293.66, 369.99, 440.00], chime: [493.88, 659.25] },
+    { pad: [196.00, 293.66, 369.99, 493.88], chime: [587.33, 659.25] },
+    { pad: [220.00, 277.18, 329.63, 440.00], chime: [554.37, 659.25] }
+  ];
+
+  function ensureContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return false;
+    if (!ctx) {
+      ctx = new AudioCtx();
+      filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 1150;
+      master = ctx.createGain();
+      master.gain.value = 0.0001;
+      filter.connect(master);
+      master.connect(ctx.destination);
+    }
+    return true;
+  }
+
+  function scheduleChord() {
+    if (!running || !ctx || !filter) return;
+    const now = ctx.currentTime;
+    const ch = chords[stepIdx % chords.length];
+    stepIdx++;
+
+    // Soft overlapping sine/triangle pad chord (5.2s warm envelope)
+    ch.pad.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = i % 2 === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime(i % 2 === 0 ? -3 : 3, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.065, now + 1.4);
+      g.gain.setValueAtTime(0.065, now + 3.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(now);
+      osc.stop(now + 5.3);
+    });
+
+    // Delicate romantic chime harmonics gently floating over the pad
+    ch.chime.forEach((freq, idx) => {
+      const t0 = now + 0.65 + idx * 1.6;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.04, t0 + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(t0);
+      osc.stop(t0 + 2.5);
+    });
+  }
+
+  return {
+    start() {
+      try {
+        if (!ensureContext()) return false;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const now = ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+        master.gain.linearRampToValueAtTime(0.32, now + MUSIC_FADE_IN_MS / 1000);
+        if (!running) {
+          running = true;
+          scheduleChord();
+          stepTimer = setInterval(scheduleChord, 4400);
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    pause() {
+      running = false;
+      if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+      if (ctx && master) {
+        try {
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+          master.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+          setTimeout(() => { if (!running && ctx && ctx.state === "running") ctx.suspend().catch(() => {}); }, 340);
+        } catch (e) {}
+      }
+    }
+  };
+})();
+
+// Detect missing music.mp3 cleanly (e.g., in browser preview sandbox before uploading to GitHub Pages)
+if (bgm) {
+  bgm.addEventListener("error", () => {
+    bgmBroken = true;
+    if (musicState === "playing" && !userMuted && !usingFallback) {
+      stopVolController();
+      usingFallback = true;
+      FallbackSynth.start();
+      updateMusicUi();
+    }
+  });
+}
+
+function startFallbackMusic() {
+  stopVolController();
+  usingFallback = true;
+  if (FallbackSynth.start()) {
+    musicState = "playing";
+  } else {
+    musicState = "muted";
+  }
+  updateMusicUi();
+}
+
+function startMusic() {
+  if (userMuted) return;
+
+  // If music.mp3 already errored (sandbox preview), launch ambient fallback synchronously inside user gesture
+  if (bgmBroken || !bgm || bgm.error) {
+    bgmBroken = true;
+    startFallbackMusic();
+    return;
+  }
+
+  usingFallback = false;
+  try {
+    bgm.volume = 0;
+    const playPromise = bgm.play();
+    musicState = "playing";
+    updateMusicUi();
+    startVolController();
+
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(() => {
+        if (userMuted) {
+          bgm.pause();
+          stopVolController();
+          return;
+        }
+        musicState = "playing";
+        updateMusicUi();
+      }).catch(() => {
+        if (userMuted) return;
+        // Missing/unplayable music.mp3 falls back seamlessly to ambient romantic synth
+        bgmBroken = true;
+        startFallbackMusic();
+      });
+    }
+  } catch (e) {
+    bgmBroken = true;
+    startFallbackMusic();
+  }
+}
+
+function pauseMusic(markMuted = true) {
+  stopVolController();
+  if (bgm) {
+    try { bgm.pause(); } catch (e) {}
+  }
+  if (usingFallback) FallbackSynth.pause();
+  if (markMuted) {
+    musicState = "muted";
+    updateMusicUi();
+  }
+}
+
+musicBtn.onclick = () => {
+  if (musicState === "playing") {
+    userMuted = true;
+    pauseMusic(true);
+  } else {
+    userMuted = false;
+    startMusic();
+  }
+};
+
+// Auto-pause when switching apps or locking screen; resume smoothly on return if not manually muted
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (musicState === "playing") pauseMusic(false);
+  } else if (!userMuted && document.body.classList.contains("go")) {
+    startMusic();
+  }
+});
+
 $("openBtn").onclick = () => {
+  startMusic();
   $("gate").classList.add("open");
   document.body.classList.add("go");
   setTimeout(() => $("lotus").classList.add("bloom"), 400);
