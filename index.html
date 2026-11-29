@@ -130,19 +130,19 @@ body.go #storyBg { opacity: 1; }
 }
 .sb-path-glow {
   fill: none;
-  stroke-width: 3.5;
+  stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.14;
+  opacity: 0.12;
 }
 .sb-path-dash {
   fill: none;
-  stroke-width: 1.4;
-  stroke-dasharray: 3.5 7.5;
+  stroke-width: 1.35;
+  stroke-dasharray: 4 7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.62;
-  animation: sbFlow 30s linear infinite;
+  opacity: 0.56;
+  animation: sbFlow 16s linear infinite;
 }
 @keyframes sbFlow {
   from { stroke-dashoffset: 0; }
@@ -154,16 +154,15 @@ body.go #storyBg { opacity: 1; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
   color: var(--st-t, var(--ivory));
   opacity: 0;
-  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 .sb-node.on {
-  opacity: 0.92;
+  opacity: 0.74;
   transform: translate(-50%, -50%) scale(1);
 }
-/* Completely unboxed, paper-etched botanical & silhouette artwork floating directly on each slide */
+/* Completely unboxed, subtle foil-etched artwork floating directly on each slide */
 .sb-card {
   width: var(--sb-w, 118px);
   aspect-ratio: 200 / 132;
@@ -183,35 +182,20 @@ body.go #storyBg { opacity: 1; }
   border: 1px solid var(--st-a, var(--gold));
   z-index: 2;
 }
-/* Unboxed, whisper-clean editorial caption inheriting the exact slide ink & accent */
-.sb-cap {
-  margin-top: -2px;
-  padding: 0 6px;
-  color: var(--st-t, var(--ivory));
-  font: 600 10.5px/1.2 var(--bf);
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  opacity: 0.84;
-}
-.sb-cap span { color: var(--st-a, var(--gold)); }
 
-@media (min-width: 960px) {
-  .sb-cap { font-size: 12px; margin-top: 0; }
-}
-
-/* Dedicated unobstructed story pockets on mobile & narrow screens so cards never overlap content */
+/* Dedicated unobstructed story pockets on mobile & narrow screens so art never overlaps content */
 @media (max-width: 959px) {
   .pg[data-sb="bot"] {
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 124px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 106px);
     padding-top: calc(env(safe-area-inset-top, 0px) + 46px);
   }
   .pg[data-sb="both"] {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 114px);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 124px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 98px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 106px);
   }
-  .pg[data-sb="bot"] .art svg { width: min(46vw, 20vh, 220px); }
-  .pg[data-sb="both"] .art svg { width: min(40vw, 17vh, 185px); }
-  .pg[data-sb="bot"] .arch { padding: clamp(14px, 2.4vh, 24px) 18px 14px; gap: 3px; }
+  .pg[data-sb="bot"] .art svg { width: min(48vw, 21vh, 230px); }
+  .pg[data-sb="both"] .art svg { width: min(42vw, 18vh, 195px); }
+  .pg[data-sb="bot"] .arch { padding: clamp(16px, 2.6vh, 26px) 18px 14px; gap: 3px; }
   .pg[data-sb="both"] .arch { padding: 12px 16px 10px; gap: 2px; }
   .pg[data-sb="both"] #lotus { width: clamp(48px, 7.5vh, 66px); }
   .pg[data-sb="both"] .lede { font-size: 13.5px; }
@@ -1548,272 +1532,250 @@ const ART = {
 };
 
 /* ===== LUXURY FOIL-ETCHED SILHOUETTE STORY SUITE ===== */
-// Every vignette uses strictly var(--st-a) (slide accent foil) and var(--st-t) (slide ink)
-// with soft translucent washes so the art blends like fine letterpress onto every slide background.
+// Self-explanatory, text-free foil & silhouette etchings inheriting each slide's palette.
 function storySvg(inner) {
   return `<svg viewBox="0 0 200 132" fill="none" aria-hidden="true">${inner}</svg>`;
 }
 
 // Reusable delicate 4-point sparkle star & minimal heart helpers
-const star4 = (x, y, r = 4.2, cls = "st-twinkle") =>
-  `<path class="${cls}" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="var(--st-a)"/>`;
+const star4 = (x, y, r = 4, cls = "st-twinkle") =>
+  `<path class="${cls}" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="var(--st-a)" opacity=".8"/>`;
 const miniHeart = (x, y, s = 1, cls = "") =>
   `<g transform="translate(${x} ${y}) scale(${s})"><path class="${cls}" d="M0 -1.5c-2.2-3.2-6.8-1-6.8 2.4 0 3.2 6.8 6.8 6.8 6.8s6.8-3.6 6.8-6.8c0-3.4-4.6-5.6-6.8-2.4z" fill="var(--st-a)"/></g>`;
 
 const STORY = [
   {
     id: "school",
-    text: "We met in school",
     img: "images/story-1.webp",
     svg: storySvg(`
-      <!-- Soft breathing aura behind the scene (zero box/sticker edge) -->
-      <circle cx="100" cy="68" r="52" fill="var(--st-a)" opacity=".09"/>
-      <!-- Minimalist fine-line school clock gable & fluttering pennant -->
+      <!-- Soft breathing aura -->
+      <circle cx="100" cy="68" r="50" fill="var(--st-a)" opacity=".07"/>
+      <!-- Iconic fine-line schoolhouse facade with clock gable, windows & waving pennant -->
       <g stroke="var(--st-a)" stroke-linecap="round" stroke-linejoin="round" opacity=".52">
-        <path d="M58 50L100 24L142 50" stroke-width="1.5"/>
-        <path d="M68 45V86M132 45V86M50 112H150" stroke-width="1.2" opacity=".7"/>
-        <circle cx="100" cy="44" r="6.5" stroke-width="1.3"/>
-        <path d="M100 44v-3m0 3l2.4 1.4" stroke-width="1.2"/>
-        <line x1="100" y1="24" x2="100" y2="11" stroke-width="1.3"/>
+        <path d="M54 54L100 26L146 54" stroke-width="1.5"/>
+        <path d="M64 49V96M136 49V96M44 112H156" stroke-width="1.2" opacity=".7"/>
+        <rect x="74" y="57" width="8" height="10" rx="1.5" stroke-width="1" opacity=".55"/>
+        <rect x="118" y="57" width="8" height="10" rx="1.5" stroke-width="1" opacity=".55"/>
+        <circle cx="100" cy="45" r="7" fill="var(--st-a)" fill-opacity=".08" stroke-width="1.3"/>
+        <path d="M100 45v-3.4m0 3.4l2.5 1.4" stroke-width="1.2"/>
+        <line x1="100" y1="26" x2="100" y2="12" stroke-width="1.3"/>
       </g>
-      <path class="st-flag" d="M100 11l13 3.5-13 3.5z" fill="var(--st-a)" opacity=".78"/>
+      <path class="st-flag" d="M100 12l13 3.4-13 3.4z" fill="var(--st-a)" opacity=".72"/>
 
-      <!-- Nirmal (left): neat side-profile cameo silhouette with cute backpack -->
+      <!-- Boy silhouette (left) with school backpack & collar detail -->
       <g class="st-bob">
-        <!-- Backpack curved behind shoulder -->
-        <path d="M53 76c-6 1-8 7-7 17 0.5 6 4 10 9 10" fill="var(--st-a)" opacity=".28" stroke="var(--st-a)" stroke-width="1.3"/>
-        <!-- Graceful shoulders & neck -->
-        <path d="M54 112c1-18 6-27 16-28 9-1 15 6 16 28z" fill="var(--st-t)" opacity=".86"/>
-        <path d="M62 86l3 24" stroke="var(--st-a)" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-        <!-- Clean facing-right head profile & tousled hair crest -->
-        <path d="M64 78c-5-2-8-8-7-15 1-8 8-13 16-12 7 1 11 6 10 13 0 2 1.8 3.2 1.2 4.6-.5 1-1.5 1.2-1.8 2.2-.5 3.6-3.2 6.8-7.4 7.4-2.5 3.5-8 3-11-.2z" fill="var(--st-t)" opacity=".9"/>
-        <path d="M57 62c1-9 10-15 19-13 4 1 7 4 8 7-5-2-10-1-15 1-4 2-7 5-8 10-3-1-4-3-4-5z" fill="var(--st-a)" opacity=".32"/>
+        <path d="M54 78c-7 1-9 7-8 17 0.5 6 4 10 9 10" fill="var(--st-a)" opacity=".24" stroke="var(--st-a)" stroke-width="1.25"/>
+        <path d="M55 112c1-17 6-26 15-27 9-1 15 6 16 27z" fill="var(--st-t)" opacity=".76"/>
+        <path d="M62 87l3 23" stroke="var(--st-a)" stroke-width="1.3" stroke-linecap="round" opacity=".68"/>
+        <path d="M65 80c-5-2-8-8-7-14 1-8 8-13 15-12 7 1 11 6 10 12 0 2 1.7 3 1.1 4.4-.5 1-1.4 1.2-1.7 2.1-.5 3.4-3 6.5-7 7.1-2.5 3.3-7.8 2.8-10.4-.2z" fill="var(--st-t)" opacity=".82"/>
       </g>
 
-      <!-- Jhanvi (right): neat facing-left side-profile with flowing ponytail & notebook -->
+      <!-- Girl silhouette (right) with ponytail ribbon & clutched textbook -->
       <g class="st-bob-2">
-        <!-- Soft wavy ponytail & delicate bow accent -->
-        <path d="M141 64c8 2 12 10 9 20-2 7-7 10-11 9 5-4 6-10 3-17" fill="var(--st-t)" opacity=".76"/>
-        <circle cx="141" cy="65" r="2.6" fill="var(--st-a)"/>
-        <!-- Graceful shoulders & held notebook -->
-        <path d="M114 112c1-22 7-29 16-28 10 1 15 10 16 28z" fill="var(--st-t)" opacity=".86"/>
-        <rect x="111" y="90" width="12" height="16" rx="2.5" transform="rotate(-12 117 98)" fill="var(--st-a)" opacity=".32" stroke="var(--st-a)" stroke-width="1.3"/>
-        <!-- Clean facing-left head profile -->
-        <path d="M136 78c5-2 8-8 7-15-1-8-8-13-16-12-7 1-11 6-10 13 0 2-1.8 3.2-1.2 4.6.5 1 1.5 1.2 1.8 2.2.5 3.6 3.2 6.8 7.4 7.4 2.5 3.5 8 3 11-.2z" fill="var(--st-t)" opacity=".9"/>
+        <path d="M140 66c8 2 12 9 9 19-2 7-7 10-10 8 4-3 5-9 3-16" fill="var(--st-t)" opacity=".68"/>
+        <circle cx="140" cy="67" r="2.4" fill="var(--st-a)" opacity=".85"/>
+        <path d="M114 112c1-21 7-28 16-27 9 1 14 10 15 27z" fill="var(--st-t)" opacity=".76"/>
+        <rect x="110" y="90" width="12" height="16" rx="2" transform="rotate(-11 116 98)" fill="var(--st-a)" opacity=".28" stroke="var(--st-a)" stroke-width="1.25"/>
+        <path d="M114 95h6M114 99h5" stroke="var(--st-t)" stroke-width=".9" opacity=".65"/>
+        <path d="M135 80c5-2 8-8 7-14-1-8-8-13-15-12-7 1-11 6-10 12 0 2-1.7 3-1.1 4.4.5 1 1.4 1.2 1.7 2.1.5 3.4 3 6.5 7 7.1 2.5 3.3 7.8 2.8 10.4-.2z" fill="var(--st-t)" opacity=".82"/>
       </g>
 
-      <!-- Floating heart & delicate sparkle between their gaze -->
-      ${miniHeart(100, 68, 0.95, "st-float")}
-      ${star4(100, 52, 3.2, "st-twinkle")}
+      ${miniHeart(100, 72, 0.85, "st-float")}
+      ${star4(100, 58, 2.8, "st-twinkle")}
     `)
   },
   {
     id: "college",
-    text: "Different colleges",
     img: "images/story-2.webp",
     svg: storySvg(`
-      <!-- Dual soft campus halos -->
-      <circle cx="58" cy="72" r="36" fill="var(--st-a)" opacity=".09"/>
-      <circle cx="142" cy="72" r="36" fill="var(--st-a)" opacity=".09"/>
-      <path d="M36 112H164" stroke="var(--st-a)" stroke-width="1.1" opacity=".45" stroke-linecap="round"/>
+      <!-- Dual distant campus halos -->
+      <circle cx="52" cy="70" r="34" fill="var(--st-a)" opacity=".07"/>
+      <circle cx="148" cy="70" r="34" fill="var(--st-a)" opacity=".07"/>
+      <path d="M26 112H174" stroke="var(--st-a)" stroke-width="1.1" opacity=".42" stroke-linecap="round"/>
 
-      <!-- Delicate directional signpost in the middle suggesting two paths -->
-      <g stroke="var(--st-a)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+      <!-- Two separate miniature campus pillar arches -->
+      <g stroke="var(--st-a)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity=".46">
+        <path d="M34 86L52 74L70 86M38 86V112M47 86V112M57 86V112M66 86V112"/>
+        <path d="M130 86L148 74L166 86M134 86V112M143 86V112M153 86V112M162 86V112"/>
+      </g>
+
+      <!-- Two-way crossroads signpost in the center -->
+      <g stroke="var(--st-a)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".62">
         <line x1="100" y1="68" x2="100" y2="112"/>
         <path d="M100 74h-13l-4 4 4 4h13z" fill="var(--st-a)" fill-opacity=".14"/>
-        <path d="M100 84h13l4 4-4 4h-13z" fill="var(--st-a)" fill-opacity=".14"/>
+        <path d="M100 85h13l4 4-4 4h-13z" fill="var(--st-a)" fill-opacity=".14"/>
       </g>
 
-      <!-- Left graduation cap tilted gently (Nirmal's college) -->
-      <g class="st-bob" transform="translate(58 58) rotate(-10)">
-        <polygon points="0,-16 26,-5 0,6 -26,-5" fill="var(--st-t)" opacity=".86" stroke="var(--st-a)" stroke-width="1.2"/>
-        <path d="M-15 0v11c0 5 30 5 30 0V0" fill="var(--st-a)" opacity=".22" stroke="var(--st-t)" stroke-width="1.3"/>
-        <path d="M22 -4v18" stroke="var(--st-a)" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="22" cy="15" r="2.6" fill="var(--st-a)"/>
+      <!-- Two graduation mortarboard caps tilted slightly apart -->
+      <g class="st-bob" transform="translate(52 52) rotate(-11)">
+        <polygon points="0,-14 24,-4 0,6 -24,-4" fill="var(--st-t)" opacity=".78" stroke="var(--st-a)" stroke-width="1.2"/>
+        <path d="M-13 0v10c0 4.5 26 4.5 26 0V0" fill="var(--st-a)" opacity=".2" stroke="var(--st-t)" stroke-width="1.2"/>
+        <path d="M20 -3v16" stroke="var(--st-a)" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="20" cy="14" r="2.3" fill="var(--st-a)"/>
+      </g>
+      <g class="st-bob-2" transform="translate(148 52) rotate(11)">
+        <polygon points="0,-14 24,-4 0,6 -24,-4" fill="var(--st-t)" opacity=".78" stroke="var(--st-a)" stroke-width="1.2"/>
+        <path d="M-13 0v10c0 4.5 26 4.5 26 0V0" fill="var(--st-a)" opacity=".2" stroke="var(--st-t)" stroke-width="1.2"/>
+        <path d="M-20 -3v16" stroke="var(--st-a)" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="-20" cy="14" r="2.3" fill="var(--st-a)"/>
       </g>
 
-      <!-- Right graduation cap tilted gently (Jhanvi's college) -->
-      <g class="st-bob-2" transform="translate(142 58) rotate(10)">
-        <polygon points="0,-16 26,-5 0,6 -26,-5" fill="var(--st-t)" opacity=".86" stroke="var(--st-a)" stroke-width="1.2"/>
-        <path d="M-15 0v11c0 5 30 5 30 0V0" fill="var(--st-a)" opacity=".22" stroke="var(--st-t)" stroke-width="1.3"/>
-        <path d="M-22 -4v18" stroke="var(--st-a)" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="-22" cy="15" r="2.6" fill="var(--st-a)"/>
-      </g>
-
-      <!-- Tiny glowing phones below connecting them across campuses -->
-      <rect x="49" y="88" width="11" height="17" rx="2.5" transform="rotate(-12 54 96)" fill="var(--st-t)" opacity=".82" stroke="var(--st-a)" stroke-width="1.1"/>
-      <rect x="140" y="88" width="11" height="17" rx="2.5" transform="rotate(12 145 96)" fill="var(--st-t)" opacity=".82" stroke="var(--st-a)" stroke-width="1.1"/>
-
-      <!-- Graceful dotted arc & pulsing love note soaring overhead -->
-      <path d="M56 36Q100 4 144 36" stroke="var(--st-a)" stroke-width="1.4" stroke-dasharray="3 4.5" stroke-linecap="round" opacity=".75"/>
-      ${miniHeart(100, 20, 0.95, "st-float")}
-      ${star4(78, 22, 2.8, "st-twinkle")}
-      ${star4(122, 22, 2.8, "st-twinkle")}
+      <!-- Graceful dotted connection arc & heart soaring between both colleges -->
+      <path d="M54 32Q100 4 146 32" stroke="var(--st-a)" stroke-width="1.3" stroke-dasharray="3 4.5" stroke-linecap="round" opacity=".72"/>
+      ${miniHeart(100, 18, 0.88, "st-float")}
+      ${star4(77, 21, 2.5, "st-twinkle")}
+      ${star4(123, 21, 2.5, "st-twinkle")}
     `)
   },
   {
     id: "covid",
-    text: "Fell in love during COVID",
     img: "images/story-3.webp",
     svg: storySvg(`
-      <!-- Soft warm indoor aura -->
-      <circle cx="100" cy="70" r="50" fill="var(--st-a)" opacity=".09"/>
-      <!-- Minimalist single-line cozy house roofline with chimney -->
-      <path d="M40 58L100 18L160 58" stroke="var(--st-a)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
-      <path d="M52 52V112H148V52" stroke="var(--st-a)" stroke-width="1.2" stroke-linecap="round" opacity=".38"/>
-      <path d="M132 39V25h11v21" stroke="var(--st-a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+      <!-- Soft stay-home aura -->
+      <circle cx="100" cy="70" r="48" fill="var(--st-a)" opacity=".07"/>
+      <!-- Cozy minimalist house roofline & chimney (stay-home lockdown silhouette) -->
+      <path d="M36 56L100 16L164 56" stroke="var(--st-a)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" opacity=".68"/>
+      <path d="M48 50V112H152V50" stroke="var(--st-a)" stroke-width="1.15" stroke-linecap="round" opacity=".36"/>
+      <path d="M134 37V23h10v20" stroke="var(--st-a)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
 
-      <!-- Cozy silhouettes leaning in together over a glowing video-call laptop -->
+      <!-- Glowing video-call laptop centered inside the house -->
+      <rect x="64" y="60" width="72" height="44" rx="5" fill="var(--st-a)" fill-opacity=".11" stroke="var(--st-a)" stroke-width="1.4"/>
+      <line x1="100" y1="64" x2="100" y2="100" stroke="var(--st-a)" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>
+      <path d="M54 108h92" stroke="var(--st-a)" stroke-width="2.6" stroke-linecap="round" opacity=".82"/>
+      <path d="M88 108h24" stroke="var(--st-t)" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+
+      <!-- Two cute silhouettes on the split video-call screen -->
       <g class="st-bob">
-        <path d="M62 110c1-14 6-22 15-22 8 0 13 8 14 22z" fill="var(--st-t)" opacity=".84"/>
-        <circle cx="77" cy="73" r="11" fill="var(--st-t)" opacity=".88"/>
+        <circle cx="82" cy="75" r="6.5" fill="var(--st-t)" opacity=".82"/>
+        <path d="M71 98c1-9 5-13 11-13s10 4 11 13z" fill="var(--st-t)" opacity=".76"/>
       </g>
       <g class="st-bob-2">
-        <path d="M109 110c1-14 6-22 14-22 9 0 14 8 15 22z" fill="var(--st-t)" opacity=".84"/>
-        <path d="M113 70c0-8 5-12 11-12 7 0 13 5 13 15 0 7-2 13-4 17h-14c-4-4-6-12-6-20z" fill="var(--st-t)" opacity=".88"/>
+        <path d="M111 75c0-5 3.5-8 7-8 4.5 0 8 3 8 9 0 4-1 8-2.5 11h-9c-2.5-3-3.5-7-3.5-12z" fill="var(--st-t)" opacity=".82"/>
+        <path d="M107 98c1-9 5-13 11-13s10 4 11 13z" fill="var(--st-t)" opacity=".76"/>
       </g>
 
-      <!-- Soft screen glow + minimalist laptop -->
-      <polygon points="82,92 118,92 128,58 72,58" fill="var(--st-a)" opacity=".14"/>
-      <rect x="78" y="89" width="44" height="21" rx="3.5" fill="var(--st-t)" opacity=".92" stroke="var(--st-a)" stroke-width="1.3"/>
-      <path d="M70 110h60" stroke="var(--st-a)" stroke-width="2.4" stroke-linecap="round"/>
-
-      <!-- Pulsing heart on screen + radiant signal waves rising up -->
-      ${miniHeart(100, 99, 0.72, "st-pulse")}
-      <g class="st-wave" stroke="var(--st-a)" stroke-width="1.5" stroke-linecap="round">
-        <path d="M90 48q10-7 20 0"/>
-        <path d="M84 41q16-11 32 0"/>
+      <!-- Pulsing heart bridging the video call + radiating Wi-Fi arcs above -->
+      ${miniHeart(100, 82, 0.78, "st-pulse")}
+      <g class="st-wave" stroke="var(--st-a)" stroke-width="1.4" stroke-linecap="round">
+        <path d="M91 49q9-6 18 0"/>
+        <path d="M85 42q15-10 30 0"/>
       </g>
-      ${miniHeart(138, 16, 0.65, "st-float")}
+      ${miniHeart(139, 14, 0.6, "st-float")}
     `)
   },
   {
     id: "ldr",
-    text: "Long-distance love",
     img: "images/story-4.webp",
     svg: storySvg(`
       <!-- Soft celestial halo -->
-      <circle cx="100" cy="68" r="50" fill="var(--st-a)" opacity=".08"/>
-      <!-- Fine-line minimalist globe with delicate meridians -->
-      <g stroke="var(--st-a)" stroke-width="1.25" opacity=".62">
-        <circle cx="100" cy="70" r="32" fill="var(--st-a)" fill-opacity=".1"/>
-        <ellipse cx="100" cy="70" rx="15" ry="32"/>
-        <path d="M68 70h64M73 54q27 6 54 0M73 86q27-6 54 0"/>
+      <circle cx="100" cy="68" r="48" fill="var(--st-a)" opacity=".07"/>
+      <!-- Fine-line minimalist globe with meridians -->
+      <g stroke="var(--st-a)" stroke-width="1.2" opacity=".58">
+        <circle cx="100" cy="70" r="31" fill="var(--st-a)" fill-opacity=".09"/>
+        <ellipse cx="100" cy="70" rx="14" ry="31"/>
+        <path d="M69 70h62M74 54q26 6 52 0M74 86q26-6 52 0"/>
       </g>
 
-      <!-- Two minimalist heart location pins on opposite horizons -->
+      <!-- Two minimalist location pins on opposite hemispheres -->
       <g transform="translate(46 74)">
-        <circle cx="0" cy="8" r="7" fill="var(--st-a)" opacity=".18" class="st-pulse"/>
-        <path d="M0 8C0 8-9-2-9-9a9 9 0 1 1 18 0C9-2 0 8 0 8z" fill="var(--st-t)" opacity=".88" stroke="var(--st-a)" stroke-width="1.2"/>
-        <circle cx="0" cy="-9" r="3" fill="var(--st-a)"/>
+        <circle cx="0" cy="8" r="6.5" fill="var(--st-a)" opacity=".18" class="st-pulse"/>
+        <path d="M0 8C0 8-8.5-2-8.5-8.5a8.5 8.5 0 1 1 17 0C8.5-2 0 8 0 8z" fill="var(--st-t)" opacity=".82" stroke="var(--st-a)" stroke-width="1.2"/>
+        <circle cx="0" cy="-8.5" r="2.8" fill="var(--st-a)"/>
       </g>
       <g transform="translate(154 66)">
-        <circle cx="0" cy="8" r="7" fill="var(--st-a)" opacity=".18" class="st-pulse"/>
-        <path d="M0 8C0 8-9-2-9-9a9 9 0 1 1 18 0C9-2 0 8 0 8z" fill="var(--st-t)" opacity=".88" stroke="var(--st-a)" stroke-width="1.2"/>
-        <circle cx="0" cy="-9" r="3" fill="var(--st-a)"/>
+        <circle cx="0" cy="8" r="6.5" fill="var(--st-a)" opacity=".18" class="st-pulse"/>
+        <path d="M0 8C0 8-8.5-2-8.5-8.5a8.5 8.5 0 1 1 17 0C8.5-2 0 8 0 8z" fill="var(--st-t)" opacity=".82" stroke="var(--st-a)" stroke-width="1.2"/>
+        <circle cx="0" cy="-8.5" r="2.8" fill="var(--st-a)"/>
       </g>
 
-      <!-- Subtle sun & crescent moon representing distance/timezones -->
-      <path d="M44 36a6 6 0 1 0 7 7 5 5 0 1 1-7-7z" fill="var(--st-a)" opacity=".7"/>
-      <circle cx="154" cy="36" r="4" fill="var(--st-a)" opacity=".7"/>
-      ${star4(154, 36, 7.5, "st-twinkle")}
+      <!-- Crescent moon & sun symbolizing opposite timezones -->
+      <path d="M44 36a5.5 5.5 0 1 0 6.5 6.5 4.8 4.8 0 1 1-6.5-6.5z" fill="var(--st-a)" opacity=".68"/>
+      <circle cx="154" cy="36" r="3.6" fill="var(--st-a)" opacity=".68"/>
+      ${star4(154, 36, 7, "st-twinkle")}
 
-      <!-- Sweeping dotted flight loop & animated origami paper airplane -->
-      <path d="M46 54Q100 6 154 46" stroke="var(--st-a)" stroke-width="1.4" stroke-dasharray="3.5 4.5" stroke-linecap="round" opacity=".82"/>
-      <path d="M56 96Q100 120 144 92" stroke="var(--st-a)" stroke-width="1.1" stroke-dasharray="2.5 5" stroke-linecap="round" opacity=".42"/>
+      <!-- Sweeping dotted flight arc & animated origami paper airplane -->
+      <path d="M46 54Q100 8 154 46" stroke="var(--st-a)" stroke-width="1.35" stroke-dasharray="3.5 4.5" stroke-linecap="round" opacity=".78"/>
+      <path d="M56 96Q100 118 144 92" stroke="var(--st-a)" stroke-width="1.05" stroke-dasharray="2.5 5" stroke-linecap="round" opacity=".38"/>
       <g class="st-fly" transform="translate(100 26)">
-        <polygon points="-14,4 15,-6 -1,10 -5,3" fill="var(--st-t)" opacity=".92" stroke="var(--st-a)" stroke-width="1"/>
-        <polygon points="-5,3 15,-6 -1,10" fill="var(--st-a)" opacity=".75"/>
+        <polygon points="-13,4 14,-6 -1,9 -5,3" fill="var(--st-t)" opacity=".86" stroke="var(--st-a)" stroke-width="1"/>
+        <polygon points="-5,3 14,-6 -1,9" fill="var(--st-a)" opacity=".7"/>
       </g>
     `)
   },
   {
     id: "engaged",
-    text: "Engaged after 2 years",
     img: "images/story-5.webp",
     svg: storySvg(`
-      <!-- Radiant sunburst aura behind the ring -->
-      <circle cx="100" cy="56" r="42" fill="var(--st-a)" opacity=".11"/>
-      <g stroke="var(--st-a)" stroke-width="1.2" stroke-linecap="round" opacity=".52" class="st-twinkle">
-        <line x1="100" y1="12" x2="100" y2="21"/>
-        <line x1="72" y1="22" x2="78" y2="29"/>
-        <line x1="128" y1="22" x2="122" y2="29"/>
-        <line x1="58" y1="44" x2="67" y2="46"/>
-        <line x1="142" y1="44" x2="133" y2="46"/>
+      <!-- Radiant sunburst aura -->
+      <circle cx="100" cy="56" r="40" fill="var(--st-a)" opacity=".09"/>
+      <g stroke="var(--st-a)" stroke-width="1.15" stroke-linecap="round" opacity=".48" class="st-twinkle">
+        <line x1="100" y1="12" x2="100" y2="20"/>
+        <line x1="72" y1="22" x2="78" y2="28"/>
+        <line x1="128" y1="22" x2="122" y2="28"/>
+        <line x1="58" y1="43" x2="67" y2="45"/>
+        <line x1="142" y1="43" x2="133" y2="45"/>
       </g>
 
-      <!-- Luminous diamond engagement ring centerpiece -->
+      <!-- Faceted solitaire diamond engagement ring -->
       <g class="st-pulse">
-        <circle cx="100" cy="60" r="17" stroke="var(--st-a)" stroke-width="3.2"/>
-        <circle cx="100" cy="60" r="14" stroke="var(--st-t)" stroke-width=".8" opacity=".45"/>
-        <!-- Faceted solitaire diamond -->
-        <polygon points="100,28 111,38 100,45 89,38" fill="var(--st-t)" opacity=".92" stroke="var(--st-a)" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M89 38h22M100 28l-4 10 4 7 4-7-4-10" stroke="var(--st-a)" stroke-width="1" opacity=".85"/>
+        <circle cx="100" cy="60" r="16.5" stroke="var(--st-a)" stroke-width="3"/>
+        <circle cx="100" cy="60" r="13.5" stroke="var(--st-t)" stroke-width=".75" opacity=".4"/>
+        <polygon points="100,28 111,38 100,45 89,38" fill="var(--st-t)" opacity=".88" stroke="var(--st-a)" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M89 38h22M100 28l-4 10 4 7 4-7-4-10" stroke="var(--st-a)" stroke-width="1" opacity=".82"/>
       </g>
 
-      <!-- Two graceful minimalist hands reaching gently from left & right -->
-      <g stroke="var(--st-t)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
-        <!-- His hand (left) with clean cuff line -->
-        <path d="M24 94c16 0 28-4 42-10 7-3 15-4 22-1 4 2 4 6-1 8-8 3-17 4-25 6" fill="var(--st-t)" fill-opacity=".14"/>
-        <line x1="34" y1="86" x2="38" y2="100" stroke="var(--st-a)" stroke-width="1.6"/>
-        <!-- Her hand (right) with delicate gold bangles -->
-        <path d="M176 94c-16 0-28-4-42-10-7-3-15-4-22-1-4 2-4 6 1 8 8 3 17 4 25 6" fill="var(--st-t)" fill-opacity=".14"/>
-        <path d="M164 86l-3 14M159 87l-3 13" stroke="var(--st-a)" stroke-width="1.6"/>
+      <!-- Two graceful minimalist hands meeting gently below the ring -->
+      <g stroke="var(--st-t)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".76">
+        <path d="M24 95c16 0 28-4 42-10 7-3 15-4 22-1 4 2 4 6-1 8-8 3-17 4-25 6" fill="var(--st-t)" fill-opacity=".12"/>
+        <line x1="34" y1="87" x2="38" y2="101" stroke="var(--st-a)" stroke-width="1.5"/>
+        <path d="M176 95c-16 0-28-4-42-10-7-3-15-4-22-1-4 2-4 6 1 8 8 3 17 4 25 6" fill="var(--st-t)" fill-opacity=".12"/>
+        <path d="M164 87l-3 14M159 88l-3 13" stroke="var(--st-a)" stroke-width="1.5"/>
       </g>
 
-      <!-- Delicate botanical sprig curve underneath & twinkling sparkles -->
-      <path d="M72 108q28 10 56 0" stroke="var(--st-a)" stroke-width="1.2" stroke-dasharray="2 4" opacity=".6"/>
-      ${star4(66, 36, 4.2, "st-twinkle")}
-      ${star4(134, 34, 4.2, "st-twinkle")}
-      ${miniHeart(100, 102, 0.72, "st-float")}
+      <path d="M72 109q28 9 56 0" stroke="var(--st-a)" stroke-width="1.15" stroke-dasharray="2 4" opacity=".55"/>
+      ${star4(66, 36, 4, "st-twinkle")}
+      ${star4(134, 34, 4, "st-twinkle")}
+      ${miniHeart(100, 102, 0.7, "st-float")}
     `)
   },
   {
     id: "wedding",
-    text: "Now… getting married!",
     img: "images/story-6.webp",
     svg: storySvg(`
       <!-- Soft celebratory halo -->
-      <circle cx="100" cy="66" r="54" fill="var(--st-a)" opacity=".1"/>
-      <!-- Delicate botanical & marigold wreath arch framing the couple -->
-      <circle cx="100" cy="66" r="51" stroke="var(--st-a)" stroke-width="1.25" stroke-dasharray="2.5 5" opacity=".65"/>
-      <path d="M52 84a51 51 0 0 1 96 0" stroke="var(--st-a)" stroke-width="1.4" opacity=".55"/>
-      <g fill="var(--st-a)" opacity=".82">
-        <circle cx="53" cy="54" r="3.4"/><circle cx="64" cy="31" r="3.4"/><circle cx="84" cy="18" r="3.2"/>
-        <circle cx="116" cy="18" r="3.2"/><circle cx="136" cy="31" r="3.4"/><circle cx="147" cy="54" r="3.4"/>
+      <circle cx="100" cy="66" r="52" fill="var(--st-a)" opacity=".08"/>
+      <!-- Festive minimalist mandap / floral garland arch -->
+      <circle cx="100" cy="66" r="50" stroke="var(--st-a)" stroke-width="1.2" stroke-dasharray="2.5 5" opacity=".6"/>
+      <path d="M52 84a50 50 0 0 1 96 0" stroke="var(--st-a)" stroke-width="1.35" opacity=".5"/>
+      <g fill="var(--st-a)" opacity=".78">
+        <circle cx="53" cy="54" r="3.2"/><circle cx="64" cy="31" r="3.2"/><circle cx="84" cy="18" r="3"/>
+        <circle cx="116" cy="18" r="3"/><circle cx="136" cy="31" r="3.2"/><circle cx="147" cy="54" r="3.2"/>
       </g>
 
-      <!-- Nirmal (left): regal sherwani silhouette with delicate dotted varmala -->
+      <!-- Groom silhouette (left): sherwani, stole & floral varmala -->
       <g class="st-bob">
-        <path d="M58 112c2-20 8-30 19-30 10 0 16 10 18 30z" fill="var(--st-t)" opacity=".88"/>
-        <!-- Sherwani stole & garland dots -->
-        <path d="M68 82l8 30" stroke="var(--st-a)" stroke-width="2.4" stroke-linecap="round" opacity=".82"/>
-        <path d="M72 86q9 11 16 0" stroke="var(--st-a)" stroke-width="2.4" stroke-dasharray="1 4" stroke-linecap="round"/>
-        <!-- Clean facing-right side-profile silhouette -->
-        <path d="M70 78c-5-2-8-8-7-15 1-8 8-13 16-12 7 1 11 6 10 13 0 2 1.8 3.2 1.2 4.6-.5 1-1.5 1.2-1.8 2.2-.5 3.6-3.2 6.8-7.4 7.4-2.5 3.5-8 3-11-.2z" fill="var(--st-t)" opacity=".92"/>
+        <path d="M58 112c2-20 8-30 19-30 10 0 16 10 18 30z" fill="var(--st-t)" opacity=".8"/>
+        <path d="M68 82l8 30" stroke="var(--st-a)" stroke-width="2.2" stroke-linecap="round" opacity=".78"/>
+        <path d="M72 86q9 11 16 0" stroke="var(--st-a)" stroke-width="2.3" stroke-dasharray="1 3.8" stroke-linecap="round"/>
+        <path d="M70 78c-5-2-8-8-7-15 1-8 8-13 16-12 7 1 11 6 10 13 0 2 1.8 3.2 1.2 4.6-.5 1-1.5 1.2-1.8 2.2-.5 3.6-3.2 6.8-7.4 7.4-2.5 3.5-8 3-11-.2z" fill="var(--st-t)" opacity=".86"/>
       </g>
 
-      <!-- Jhanvi (right): graceful bridal silhouette with gajra bun, tikka & gossamer odhani veil -->
+      <!-- Bride silhouette (right): gajra bun, maang tikka, gossamer odhani veil & varmala -->
       <g class="st-bob-2">
-        <!-- Gossamer translucent bridal veil flowing back with gold dotted edge -->
-        <path d="M120 50c12-4 24 6 29 26l6 36h-32z" fill="var(--st-a)" opacity=".2"/>
-        <path d="M120 50c12-4 24 6 29 26l5 32" stroke="var(--st-a)" stroke-width="1.4" stroke-dasharray="2.5 4" opacity=".85"/>
-        <!-- Sleek floral bridal bun (gajra) -->
-        <circle cx="136" cy="64" r="7" fill="var(--st-t)" opacity=".88"/>
-        <path d="M134 57a8 8 0 0 1 6 12" stroke="var(--st-a)" stroke-width="2.4" stroke-dasharray="1 3.4" stroke-linecap="round"/>
-        <!-- Bridal lehenga torso & dotted varmala -->
-        <path d="M105 112c2-20 8-30 18-30 11 0 17 10 19 30z" fill="var(--st-t)" opacity=".88"/>
-        <path d="M112 86q9 11 16 0" stroke="var(--st-a)" stroke-width="2.4" stroke-dasharray="1 4" stroke-linecap="round"/>
-        <!-- Clean facing-left bridal profile + delicate maang tikka drop -->
-        <path d="M130 78c5-2 8-8 7-15-1-8-8-13-16-12-7 1-11 6-10 13 0 2-1.8 3.2-1.2 4.6.5 1 1.5 1.2 1.8 2.2.5 3.6 3.2 6.8 7.4 7.4 2.5 3.5 8 3 11-.2z" fill="var(--st-t)" opacity=".92"/>
+        <path d="M120 50c12-4 24 6 29 26l6 36h-32z" fill="var(--st-a)" opacity=".18"/>
+        <path d="M120 50c12-4 24 6 29 26l5 32" stroke="var(--st-a)" stroke-width="1.35" stroke-dasharray="2.5 4" opacity=".82"/>
+        <circle cx="136" cy="64" r="6.8" fill="var(--st-t)" opacity=".82"/>
+        <path d="M134 57a8 8 0 0 1 6 12" stroke="var(--st-a)" stroke-width="2.2" stroke-dasharray="1 3.2" stroke-linecap="round"/>
+        <path d="M105 112c2-20 8-30 18-30 11 0 17 10 19 30z" fill="var(--st-t)" opacity=".8"/>
+        <path d="M112 86q9 11 16 0" stroke="var(--st-a)" stroke-width="2.3" stroke-dasharray="1 3.8" stroke-linecap="round"/>
+        <path d="M130 78c5-2 8-8 7-15-1-8-8-13-16-12-7 1-11 6-10 13 0 2-1.8 3.2-1.2 4.6.5 1 1.5 1.2 1.8 2.2.5 3.6 3.2 6.8 7.4 7.4 2.5 3.5 8 3 11-.2z" fill="var(--st-t)" opacity=".86"/>
         <circle cx="112" cy="58" r="1.7" fill="var(--st-a)"/>
       </g>
 
-      <!-- Radiant crown heart & wedding sparkles -->
-      ${miniHeart(100, 34, 0.95, "st-pulse")}
-      ${star4(100, 15, 4, "st-twinkle")}
-      ${star4(48, 70, 3, "st-twinkle")}
-      ${star4(152, 70, 3, "st-twinkle")}
+      ${miniHeart(100, 34, 0.9, "st-pulse")}
+      ${star4(100, 15, 3.8, "st-twinkle")}
+      ${star4(48, 70, 2.8, "st-twinkle")}
+      ${star4(152, 70, 2.8, "st-twinkle")}
     `)
   }
 ];
@@ -1901,22 +1863,22 @@ function layoutStoryBg() {
   if (!H) return;
 
   const isShort = window.innerHeight <= 580;
-  const cardW = isDesktop ? (W >= 1220 ? 170 : 146) : (isShort ? 92 : (W >= 600 ? 124 : 108));
-  const cardH = Math.round(cardW * (144 / 196));
-  const nodeHalfH = Math.round(cardH / 2 + 10);
+  const cardW = isDesktop ? (W >= 1220 ? 172 : 148) : (isShort ? 90 : (W >= 600 ? 124 : 108));
+  const cardH = Math.round(cardW * (132 / 200));
+  const nodeHalfH = Math.round(cardH / 2);
 
   // Outer perimeter rails (strictly outside foreground content on both desktop and mobile)
   const centerSafeW = isDesktop ? Math.min(680, W - cardW * 2 - 76) : W;
   const gutterW = Math.max(0, (W - centerSafeW) / 2);
   const leftX = isDesktop
     ? Math.max(20 + cardW / 2, gutterW / 2)
-    : (22 + cardW / 2);
+    : (20 + cardW / 2);
   const rightX = isDesktop
     ? Math.min(W - 26 - cardW / 2, W - gutterW / 2)
-    : (W - 26 - cardW / 2);
+    : (W - 24 - cardW / 2);
 
-  const railL = isDesktop ? leftX : 22;
-  const railR = isDesktop ? rightX : (W - 24);
+  const railL = isDesktop ? leftX : 18;
+  const railR = isDesktop ? rightX : (W - 20);
 
   // 2. Place each story vignette strictly inside its assigned slide's safe zone
   //    and sample that slide's exact ink (--t) & accent (--a) so art harmonizes seamlessly.
@@ -1940,98 +1902,117 @@ function layoutStoryBg() {
       const x = isRight ? rightX : leftX;
       const y = isDesktop
         ? (top + h * 0.50)
-        : (top + h - Math.max(nodeHalfH + 16, 58));
+        : (top + h - Math.max(nodeHalfH + 14, 52));
       pts[idx] = { x, y, si, isRight, rail: isRight ? railR : railL, slot: "single", tCol: pal.t, aCol: pal.a };
     } else if (idxs.length >= 2) {
       // Two scenes in one slide: top-left pocket (clear of #lang on top-right) + bottom-right pocket
       const i0 = idxs[0], i1 = idxs[1];
       pts[i0] = {
         x: leftX,
-        y: isDesktop ? (top + h * 0.27) : (top + Math.max(nodeHalfH + 18, 56)),
+        y: isDesktop ? (top + h * 0.27) : (top + Math.max(nodeHalfH + 16, 50)),
         si, isRight: false, rail: railL, slot: "top", tCol: pal.t, aCol: pal.a
       };
       pts[i1] = {
         x: rightX,
-        y: isDesktop ? (top + h * 0.73) : (top + h - Math.max(nodeHalfH + 16, 58)),
+        y: isDesktop ? (top + h * 0.73) : (top + h - Math.max(nodeHalfH + 14, 52)),
         si, isRight: true, rail: railR, slot: "bot", tCol: pal.t, aCol: pal.a
       };
     }
   });
 
-  // 3. Build silky G1-continuous sweeping cubic Bezier curves with per-segment slide color gradients
+  // 3. Build truly C1-continuous, wide-sweeping calligraphy curves via tangent-locked Hermite Beziers
   const heartAt = (hx, hy, col) =>
-    `<path d="M ${hx.toFixed(1)} ${(hy - 2).toFixed(1)} c -2 -2.8 -6 -1 -6 2 0 2.8 6 6 6 6 s 6 -3.2 6 -6 c 0 -3 -4 -4.8 -6 -2 z" fill="${col}" opacity="0.78"/>`;
+    `<path d="M ${hx.toFixed(1)} ${(hy - 2).toFixed(1)} c -2 -2.8 -6 -1 -6 2 0 2.8 6 6 6 6 s 6 -3.2 6 -6 c 0 -3 -4 -4.8 -6 -2 z" fill="${col}" opacity="0.72"/>`;
   const dotAt = (dx, dy, col) =>
-    `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2" fill="${col}" opacity="0.68"/>`;
+    `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="1.9" fill="${col}" opacity="0.62"/>`;
   const f1 = n => n.toFixed(1);
+
+  // Connects an array of tangent-defined waypoints { x, y, dx, dy } with smooth non-overshooting cubic Beziers
+  const buildSmoothChain = nodes => {
+    let d = `M ${f1(nodes[0].x)} ${f1(nodes[0].y)}`;
+    for (let j = 0; j < nodes.length - 1; j++) {
+      const p0 = nodes[j], p1 = nodes[j + 1];
+      const vx = p1.x - p0.x, vy = p1.y - p0.y;
+      const dist = Math.hypot(vx, vy);
+      if (dist < 1) continue;
+      // Scale tangent handles gently along each segment's axis projection so turns stay silky & never kink or overshoot
+      const proj0 = Math.abs(vx * p0.dx + vy * p0.dy);
+      const proj1 = Math.abs(vx * p1.dx + vy * p1.dy);
+      const h0 = Math.min(dist * 0.48, Math.max(dist * 0.3, proj0 * 0.68));
+      const h1 = Math.min(dist * 0.48, Math.max(dist * 0.3, proj1 * 0.68));
+      d += ` C ${f1(p0.x + p0.dx * h0)} ${f1(p0.y + p0.dy * h0)}, ${f1(p1.x - p1.dx * h1)} ${f1(p1.y - p1.dy * h1)}, ${f1(p1.x)} ${f1(p1.y)}`;
+    }
+    return d;
+  };
 
   let defsHtml = "";
   let pathsHtml = "";
   let ornaments = "";
   const midX = W / 2;
+  const exitOff = Math.round(nodeHalfH * 0.85);
 
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i], b = pts[i + 1];
     if (!a || !b) continue;
-    let segD = "";
     const gid = `sbG${i}`;
     defsHtml += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}"><stop offset="0%" stop-color="${a.aCol}"/><stop offset="100%" stop-color="${b.aCol}"/></linearGradient>`;
 
+    const nodes = [];
+    const startY = a.y + exitOff;
+    const endY = b.y - exitOff;
+
     if (a.si === b.si) {
-      // Same slide (top-left -> bottom-right): wide graceful sweep along left gutter & bottom margin
+      // Same slide (top-left -> bottom-right): silky ribbon sweep down left margin & across bottom edge
       const p = pgs[a.si];
-      const botY = isDesktop ? (p.offsetTop + p.offsetHeight - 24) : (b.y + 8);
-      const midY = a.y + (botY - a.y) * 0.44;
-      const swayX = a.rail + (isDesktop ? -10 : -4);
-      segD = `M ${f1(a.x)} ${f1(a.y)} `
-        + `C ${f1(a.rail)} ${f1(a.y + (midY - a.y) * 0.45)}, ${f1(swayX)} ${f1(midY - 36)}, ${f1(a.rail)} ${f1(midY)} `
-        + `C ${f1(a.rail)} ${f1(botY - 12)}, ${f1(a.rail + (midX - a.rail) * 0.42)} ${f1(botY)}, ${f1(midX)} ${f1(botY)} `
-        + `C ${f1(midX + (b.x - midX) * 0.58)} ${f1(botY)}, ${f1(b.x)} ${f1(botY)}, ${f1(b.x)} ${f1(b.y)}`;
+      const botY = p.offsetTop + p.offsetHeight - (isDesktop ? 22 : 14);
+      const midY = startY + (botY - startY) * 0.48;
+      nodes.push({ x: a.x, y: startY, dx: 0, dy: 1 });
+      nodes.push({ x: a.rail, y: midY, dx: 0, dy: 1 });
+      nodes.push({ x: midX, y: botY, dx: 1, dy: 0 });
+      nodes.push({ x: b.x, y: b.y + exitOff * 0.6, dx: 1, dy: 0 });
       ornaments += heartAt(midX, botY, a.aCol) + dotAt(a.rail, midY, a.aCol);
     } else if (a.isRight === b.isRight) {
-      // Same side across slides: gentle organic silk wave along the outer rail
-      const dy = b.y - a.y;
-      const sway = a.isRight ? -14 : 14;
-      segD = `M ${f1(a.x)} ${f1(a.y)} `
-        + `C ${f1(a.rail + sway)} ${f1(a.y + dy * 0.33)}, ${f1(b.rail - sway)} ${f1(a.y + dy * 0.67)}, ${f1(b.x)} ${f1(b.y)}`;
-      ornaments += heartAt(a.rail, a.y + dy * 0.5, a.aCol);
+      // Same side across slides: gentle flowing silk wave along outer gutter
+      const midY = (startY + endY) / 2;
+      const sway = a.isRight ? -10 : 10;
+      nodes.push({ x: a.x, y: startY, dx: 0, dy: 1 });
+      nodes.push({ x: a.rail + sway, y: midY, dx: 0, dy: 1 });
+      nodes.push({ x: b.x, y: endY, dx: 0, dy: 1 });
+      ornaments += heartAt(a.rail + sway, midY, a.aCol);
     } else {
-      // Opposite sides across slides: sweeping calligraphy S-curve hugging the gutters & crossing smoothly at the empty seam
+      // Opposite sides across slides: sweeping calligraphy S-curve hugging outer margins & gliding across the inter-slide seam
       const midSlide = Math.floor((a.si + b.si) / 2);
       const seamY = pgs[midSlide].offsetTop + pgs[midSlide].offsetHeight;
-      const dy1 = Math.max(36, seamY - a.y);
-      const dy2 = Math.max(36, b.y - seamY);
+      const dir = b.isRight ? 1 : -1;
+      const dy1 = seamY - startY;
+      const dy2 = endY - seamY;
 
-      const arc1 = Math.min(dy1 * 0.72, isDesktop ? 230 : 170);
-      const arc2 = Math.min(dy2 * 0.72, isDesktop ? 230 : 170);
-      const yPre = seamY - arc1;
-      const yPost = seamY + arc2;
+      nodes.push({ x: a.x, y: startY, dx: 0, dy: 1 });
 
-      segD = `M ${f1(a.x)} ${f1(a.y)} `;
-      if (yPre - a.y > 28) {
-        const s1 = a.isRight ? -10 : 10;
-        segD += `C ${f1(a.rail + s1)} ${f1(a.y + (yPre - a.y) * 0.38)}, ${f1(a.rail)} ${f1(yPre - (yPre - a.y) * 0.32)}, ${f1(a.rail)} ${f1(yPre)} `;
-        ornaments += dotAt(a.rail, (a.y + yPre) / 2, a.aCol);
-      } else {
-        segD += `C ${f1(a.x)} ${f1(seamY - dy1 * 0.1)}, ${f1(a.x + (midX - a.x) * 0.45)} ${f1(seamY)}, ${f1(midX)} ${f1(seamY)} `;
+      // Smooth outer gutter waypoint before sweeping into the seam (when vertical room allows)
+      const preDrop = Math.min(isDesktop ? 175 : 135, dy1 * 0.44);
+      if (dy1 > 110) {
+        const yPre = seamY - preDrop;
+        nodes.push({ x: a.rail, y: yPre, dx: 0, dy: 1 });
+        ornaments += dotAt(a.rail, (startY + yPre) / 2, a.aCol);
       }
 
-      if (yPre - a.y > 28) {
-        segD += `C ${f1(a.rail)} ${f1(seamY - arc1 * 0.14)}, ${f1(a.rail + (midX - a.rail) * 0.44)} ${f1(seamY)}, ${f1(midX)} ${f1(seamY)} `;
+      // Horizontal calligraphy crest right across the empty inter-slide seam
+      nodes.push({ x: midX, y: seamY, dx: dir, dy: 0 });
+
+      // Smooth outer gutter waypoint after sweeping out of the seam
+      const postDrop = Math.min(isDesktop ? 175 : 135, dy2 * 0.44);
+      if (dy2 > 110) {
+        const yPost = seamY + postDrop;
+        nodes.push({ x: b.rail, y: yPost, dx: 0, dy: 1 });
+        ornaments += dotAt(b.rail, (yPost + endY) / 2, b.aCol);
       }
 
-      if (b.y - yPost > 28) {
-        segD += `C ${f1(b.rail + (midX - b.rail) * 0.44)} ${f1(seamY)}, ${f1(b.rail)} ${f1(seamY + arc2 * 0.14)}, ${f1(b.rail)} ${f1(yPost)} `;
-        const s2 = b.isRight ? -10 : 10;
-        segD += `C ${f1(b.rail)} ${f1(yPost + (b.y - yPost) * 0.32)}, ${f1(b.rail + s2)} ${f1(b.y - (b.y - yPost) * 0.38)}, ${f1(b.x)} ${f1(b.y)}`;
-        ornaments += dotAt(b.rail, (yPost + b.y) / 2, b.aCol);
-      } else {
-        segD += `C ${f1(b.x + (midX - b.x) * 0.45)} ${f1(seamY)}, ${f1(b.x)} ${f1(seamY + dy2 * 0.1)}, ${f1(b.x)} ${f1(b.y)}`;
-      }
-
+      nodes.push({ x: b.x, y: endY, dx: 0, dy: 1 });
       ornaments += heartAt(midX, seamY, b.aCol);
     }
 
+    const segD = buildSmoothChain(nodes);
     pathsHtml += `<path class="sb-path-glow" stroke="url(#${gid})" d="${segD}"/><path class="sb-path-dash" stroke="url(#${gid})" d="${segD}"/>`;
   }
 
@@ -2047,7 +2028,6 @@ function layoutStoryBg() {
           ${ch.svg}
           <img src="${ch.img}" alt="" loading="lazy" onerror="this.remove()">
         </div>
-        <div class="sb-cap">${ch.text} <span>♡</span></div>
       </div>
     `).join("")}
   `;
