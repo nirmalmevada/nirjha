@@ -1302,8 +1302,8 @@ const U = {
   inv: ["You are warmly invited", "આપ સૌને હાર્દિક આમંત્રણ", "आप सभी को सादर आमंत्रण"],
   shloka: ["॥ श्री गणेशाय नमः ॥", "॥ શ્રી ગણેશાય નમઃ ॥", "॥ श्री गणेशाय नमः ॥"],
   n1: ["Nirmal", "નિર્મલ", "निर्मल"],
-  n2: ["Jhanvi", "જાનવી", "जानवी"],
-  tag: ["NirJha ki Shaadi", "નિરજા કી શાદી", "निरजा की शादी"],
+  n2: ["Jhanvi", "જ્હાનવી", "जानवी"],
+  tag: ["NirJha ki Shaadi", "નિરજ્હા કી શાદી", "निरजा की शादी"],
   lede: [
     "With our elders’ blessings, we invite you to celebrate our wedding.",
     "વડીલોના આશીર્વાદ સાથે, અમારા લગ્નોત્સવમાં આપને પધારવા હાર્દિક નિમંત્રણ છે.",
@@ -1326,7 +1326,7 @@ const U = {
   rbSec: ["💬 Or reply on WhatsApp", "💬 અથવા વોટ્સએપ પર જવાબ આપો", "💬 या व्हाट्सऐप पर उत्तर दें"],
   rsvpMsg: [
     "Namaste! We are delighted to RSVP for NirJha ki Shaadi! Name & number of guests: ",
-    "નમસ્તે! અમે નિરજા કી શાદીમાં ચોક્કસ પધારીશું! નામ અને સભ્યોની સંખ્યા: ",
+    "નમસ્તે! અમે નિરજ્હા કી શાદીમાં ચોક્કસ પધારીશું! નામ અને સભ્યોની સંખ્યા: ",
     "नमस्ते! हम निरजा की शादी में ज़रूर शामिल होंगे! नाम और मेहमानों की संख्या: "
   ],
   rsvpTitle: ["Confirm Your Attendance", "આપની ઉપસ્થિતિ જણાવો", "अपनी उपस्थिति दर्ज करें"],
@@ -1337,7 +1337,7 @@ const U = {
   rsvpNo: ["Regretfully Declines 🙏", "ક્ષમા, આવી શકીશું નહીં 🙏", "क्षमा, शामिल नहीं हो पाएंगे 🙏"],
   rsvpGuests: ["Total Guests Attending", "કુલ પધારનાર સભ્યો", "कुल आने वाले मेहमान"],
   rsvpNote: ["Blessings or Note (Optional)", "આશીર્વાદ અથવા સંદેશ (વૈકલ્પિક)", "आशीर्वाद या संदेश (वैकल्पिक)"],
-  rsvpNotePh: ["Share your warm wishes for Nirmal & Jhanvi…", "નિર્મલ અને જાનવી માટે શુભેચ્છાઓ લખો…", "निर्मल और जानवी के लिए शुभकामनाएँ लिखें…"],
+  rsvpNotePh: ["Share your warm wishes for Nirmal & Jhanvi…", "નિર્મલ અને જ્હાનવી માટે શુભેચ્છાઓ લખો…", "निर्मल और जानवी के लिए शुभकामनाएँ लिखें…"],
   rsvpSend: ["Send RSVP ✨", "RSVP મોકલો ✨", "RSVP भेजें ✨"],
   rsvpSending: ["Sending…", "મોકલાઈ રહ્યું છે…", "भेजा जा रहा है…"],
   rsvpNeedName: ["Please enter your name to continue.", "કૃપા કરી આપનું નામ લખો.", "कृपया आगे बढ़ने के लिए अपना नाम लिखें।"],
@@ -2773,7 +2773,7 @@ function renderHostVersions() {
     const url = buildVersionUrl(key);
     const evNames = EV.filter(e => v.ev.includes(e.k)).map(e => e.n[0]).join(" · ");
     const inviteMsg = lang === "gu"
-      ? `નિરજા કી શાદીમાં આપને હાર્દિક આમંત્રણ 🪷\n${url}`
+      ? `નિરજ્હા કી શાદીમાં આપને હાર્દિક આમંત્રણ 🪷\n${url}`
       : lang === "hi"
       ? `निरजा की शादी में आपको सादर निमंत्रण 🪷\n${url}`
       : `You are warmly invited to NirJha ki Shaadi 🪷\n${url}`;
